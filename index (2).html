@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VietMach Corp — Dashboard Quản Lý v4</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#eef0f4;--sf:#fff;--sf2:#f5f7fa;--sb:#15213b;--st:#8a96b0;
+  --ac:#3b82f6;--text:#1a2340;--t2:#6b7280;--bd:#e5e7eb;
+  --c1:#3b82f6;--c2:#10b981;--c3:#f59e0b;--c4:#8b5cf6;--c5:#ef4444;--c6:#ec4899;
+}
+body.dark{--bg:#0c1118;--sf:#161c2b;--sf2:#1c2438;--sb:#0c1118;--st:#4b5563;--text:#e2e8f0;--t2:#94a3b8;--bd:#1e2a3a;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden;font-size:13px}
+
+/* SIDEBAR */
+.sidebar{width:216px;min-width:216px;background:var(--sb);display:flex;flex-direction:column;height:100vh;transition:width .22s;z-index:20}
+.sidebar.col{width:56px;min-width:56px}
+.logo{padding:16px 13px 13px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:9px}
+.li2{width:30px;height:30px;background:var(--ac);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.li2 i{color:#fff;font-size:15px}
+.lt{color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+.lt small{display:block;color:var(--st);font-size:10px;font-weight:400}
+.ns{padding:9px 9px 2px;color:var(--st);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.ni{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:1px 5px;border-radius:6px;cursor:pointer;color:var(--st);transition:all .13s;white-space:nowrap;overflow:hidden}
+.ni:hover{background:rgba(255,255,255,.07);color:#fff}
+.ni.act{background:rgba(59,130,246,.2);color:var(--ac)}
+.ni i{font-size:15px;flex-shrink:0}
+.ni .lb{font-size:12px}
+.nb{margin-left:auto;background:#ef4444;color:#fff;font-size:9px;padding:1px 5px;border-radius:10px;line-height:1.4}
+.sf{margin-top:auto;padding:9px 5px;border-top:1px solid rgba(255,255,255,.06)}
+
+/* TOPBAR */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.tb{background:var(--sf);border-bottom:1px solid var(--bd);padding:0 18px;height:52px;display:flex;align-items:center;gap:9px;flex-shrink:0}
+.tbt{font-size:14px;font-weight:600;flex:1}
+.tbt small{font-size:11px;font-weight:400;color:var(--t2);margin-left:5px}
+.sbox{display:flex;align-items:center;gap:4px;background:var(--sf2);border:1px solid var(--bd);border-radius:7px;padding:5px 9px;width:175px}
+.sbox input{border:none;background:none;outline:none;font-size:12px;color:var(--text);width:100%}
+.sbox input::placeholder{color:var(--t2)}
+.ib{width:32px;height:32px;border:1px solid var(--bd);background:var(--sf);border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .13s}
+.ib:hover{background:var(--sf2);color:var(--text)}
+.av{width:30px;height:30px;background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;cursor:pointer}
+.bell-pulse{position:absolute;top:5px;right:5px;width:7px;height:7px;background:#ef4444;border-radius:50%;border:2px solid var(--sf)}
+
+/* CONTENT */
+.cnt{flex:1;overflow-y:auto;padding:16px 18px}
+.pg{display:none}.pg.show{display:block}
+
+/* KPI */
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.kc{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:13px 15px;cursor:pointer;transition:transform .15s}
+.kc:hover{transform:translateY(-2px)}
+.kct{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:7px}
+.kcl{font-size:10.5px;color:var(--t2);font-weight:500}
+.kci{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.kci i{font-size:14px}
+.kcv{font-size:19px;font-weight:700;margin-bottom:3px}
+.kct2{font-size:10.5px;display:flex;align-items:center;gap:3px}
+.tu{color:#10b981}.td{color:#ef4444}
+
+/* CARD / GRID */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:13px 15px}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.ct{font-size:12.5px;font-weight:600}
+.cs{font-size:10.5px;color:var(--t2);margin-top:2px}
+.tg{display:flex;gap:2px;background:var(--sf2);border-radius:5px;padding:2px}
+.tgb{padding:3px 8px;border-radius:4px;font-size:11px;cursor:pointer;color:var(--t2)}
+.tgb.act{background:var(--sf);color:var(--text);font-weight:500}
+.r2{display:grid;grid-template-columns:1.8fr 1fr;gap:10px;margin-bottom:16px}
+.r2b{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600}
+.bg{background:rgba(16,185,129,.12);color:#059669}
+.bb{background:rgba(59,130,246,.12);color:#2563eb}
+.by{background:rgba(245,158,11,.12);color:#d97706}
+.br{background:rgba(239,68,68,.12);color:#dc2626}
+.bp{background:rgba(139,92,246,.12);color:#7c3aed}
+
+/* TABLE SECTION */
+.ts{background:var(--sf);border:1px solid var(--bd);border-radius:10px}
+.ttb{display:flex;align-items:center;gap:7px;padding:11px 13px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.ttbt{font-size:12.5px;font-weight:600;margin-right:auto}
+.fs{border:1px solid var(--bd);background:var(--sf);color:var(--text);font-size:11px;padding:4px 8px;border-radius:6px;outline:none;cursor:pointer}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:8px 11px;text-align:left;font-size:10px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--bd);background:var(--sf2);cursor:pointer;white-space:nowrap}
+.tbl th:hover{color:var(--text)}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--bd);font-size:12px;color:var(--text);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:hover{background:var(--sf2)}
+.tbl tbody tr.selected{background:rgba(59,130,246,.06)}
+.pag{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-top:1px solid var(--bd);flex-wrap:wrap;gap:6px}
+.pi{font-size:11px;color:var(--t2)}
+.pbs{display:flex;gap:2px}
+.pb{width:26px;height:26px;border:1px solid var(--bd);background:var(--sf);border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;color:var(--t2)}
+.pb.act{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pb:hover:not(.act){background:var(--sf2)}
+
+/* PROGRESS */
+.prg{height:5px;background:var(--bd);border-radius:3px;margin-top:5px}
+.prgf{height:100%;border-radius:3px}
+.ld{display:flex;gap:12px;flex-wrap:wrap}
+.li{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--t2)}
+.ld-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+
+/* SPARKLINES */
+.spark{display:flex;align-items:flex-end;gap:2px;height:28px;margin-top:6px}
+.sp-bar{flex:1;border-radius:2px 2px 0 0;opacity:.6}
+
+/* ACTIVITY */
+.af-item{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.af-item:last-child{border-bottom:none}
+.af-ic{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.af-ic i{font-size:13px}
+.af-main{flex:1}
+.af-txt{font-size:11.5px;line-height:1.4}
+.af-time{font-size:10px;color:var(--t2);margin-top:1px}
+
+/* CALENDAR */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-head{font-size:10px;font-weight:700;color:var(--t2);text-align:center;padding:4px 0;text-transform:uppercase}
+.cal-day{padding:5px 3px;text-align:center;font-size:11px;border-radius:5px;cursor:pointer;min-height:32px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cal-day:hover{background:var(--sf2)}
+.cal-day.today{background:rgba(59,130,246,.12);color:var(--ac);font-weight:700}
+.cal-day.has-ev .ev-dot{width:5px;height:5px;border-radius:50%}
+.cal-day.other{color:var(--t2);opacity:.4}
+
+/* BUTTONS */
+.btn{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--bd);background:var(--sf);color:var(--text);transition:all .13s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{background:var(--sf2)}
+.btn-prim{background:var(--ac);color:#fff;border-color:var(--ac)}
+.btn-prim:hover{background:#2563eb;border-color:#2563eb}
+.btn-danger{background:#ef4444;color:#fff;border-color:#ef4444}
+.btn-danger:hover{background:#dc2626;border-color:#dc2626}
+.btn-warn{background:#f59e0b;color:#fff;border-color:#f59e0b}
+.btn-warn:hover{background:#d97706}
+.btn-sm{padding:4px 10px;font-size:11px;border-radius:5px}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{background:var(--sf);border-radius:14px;width:540px;max-width:96vw;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;transform:translateY(20px);transition:transform .2s;border:1px solid var(--bd)}
+.modal-bg.open .modal{transform:translateY(0)}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--bd)}
+.mht{font-size:14px;font-weight:700}
+.mc{padding:16px 18px;overflow-y:auto;flex:1}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mfield{background:var(--sf2);border-radius:8px;padding:10px 12px}
+.mfl{font-size:10px;color:var(--t2);margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.mfv{font-size:13px;font-weight:500}
+.mfoot{padding:12px 18px;border-top:1px solid var(--bd);display:flex;gap:8px;justify-content:flex-end}
+
+/* FORM */
+.fgroup{margin-bottom:12px}
+.fgroup label{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;display:block}
+.finp{width:100%;border:1px solid var(--bd);background:var(--sf2);color:var(--text);font-size:12px;padding:8px 10px;border-radius:7px;outline:none;transition:border .15s}
+.finp:focus{border-color:var(--ac)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* TIMELINE */
+.tl-steps{display:flex;flex-direction:column;gap:0;position:relative;margin:4px 0}
+.tl-step{display:flex;gap:12px;padding:10px 0;position:relative}
+.tl-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--bd);background:var(--sf);flex-shrink:0;margin-top:3px;z-index:1}
+.tl-dot.done{background:var(--c2);border-color:var(--c2)}
+.tl-dot.cur{background:var(--ac);border-color:var(--ac)}
+.tl-line{position:absolute;left:4px;top:18px;bottom:-2px;width:2px;background:var(--bd)}
+.tl-step:last-child .tl-line{display:none}
+.tl-txt{font-size:12px;font-weight:500}
+.tl-sub{font-size:10.5px;color:var(--t2);margin-top:1px}
+
+/* TOAST */
+#toastWrap{position:fixed;top:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:11px 16px;display:flex;align-items:center;gap:10px;font-size:12.5px;min-width:220px;max-width:320px;box-shadow:0 4px 20px rgba(0,0,0,.12);opacity:0;transform:translateX(20px);transition:all .25s;pointer-events:all}
+.toast.show{opacity:1;transform:translateX(0)}
+.toast-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.toast-icon i{font-size:13px}
+.toast.success .toast-icon{background:rgba(16,185,129,.15);color:var(--c2)}
+.toast.error .toast-icon{background:rgba(239,68,68,.12);color:var(--c5)}
+.toast.info .toast-icon{background:rgba(59,130,246,.12);color:var(--c1)}
+.toast.warning .toast-icon{background:rgba(245,158,11,.12);color:var(--c3)}
+.toast-close{margin-left:auto;cursor:pointer;color:var(--t2);font-size:14px;flex-shrink:0}
+
+/* CONFIRM DIALOG */
+.confirm-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .15s}
+.confirm-bg.open{opacity:1;pointer-events:all}
+.confirm-box{background:var(--sf);border-radius:12px;padding:22px 24px;width:360px;max-width:92vw;border:1px solid var(--bd)}
+.confirm-icon{width:44px;height:44px;border-radius:50%;background:rgba(239,68,68,.12);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.confirm-icon i{font-size:22px;color:var(--c5)}
+.confirm-title{font-size:15px;font-weight:700;margin-bottom:6px}
+.confirm-msg{font-size:12px;color:var(--t2);line-height:1.5;margin-bottom:18px}
+.confirm-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* BULK ACTION BAR */
+.bulk-bar{background:var(--ac);color:#fff;padding:9px 13px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.2)}
+.bulk-bar.hidden{display:none}
+
+/* STATUS QUICK CHANGE */
+.status-sel{border:none;background:transparent;font-size:10px;font-weight:600;cursor:pointer;outline:none;padding:2px 4px;border-radius:10px}
+
+/* INLINE ACTIONS */
+.action-btn{width:26px;height:26px;border-radius:5px;border:1px solid var(--bd);background:var(--sf);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .13s;margin:0 1px}
+.action-btn:hover{border-color:var(--ac);color:var(--ac)}
+.action-btn.danger:hover{border-color:var(--c5);color:var(--c5)}
+.action-btn.edit-btn:hover{border-color:var(--c3);color:var(--c3)}
+
+/* EXPORT DROPDOWN */
+.export-wrap{position:relative}
+.export-menu{position:absolute;top:36px;right:0;background:var(--sf);border:1px solid var(--bd);border-radius:8px;min-width:160px;z-index:30;box-shadow:0 4px 16px rgba(0,0,0,.1);display:none}
+.export-menu.show{display:block}
+.export-item{padding:8px 12px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:8px;color:var(--text)}
+.export-item:hover{background:var(--sf2)}
+.export-item i{font-size:14px;color:var(--t2)}
+
+/* CHECKBOX */
+.cb{width:14px;height:14px;cursor:pointer;accent-color:var(--ac)}
+
+/* REPORT CARDS */
+.rpt-card{border:1px solid var(--bd);border-radius:8px;padding:13px;cursor:pointer;transition:all .15s}
+.rpt-card:hover{background:var(--sf2);transform:translateY(-1px)}
+
+/* STATS MINI */
+.stat-mini{display:flex;flex-direction:column;align-items:center;padding:10px;background:var(--sf2);border-radius:8px;gap:3px}
+.stat-mini-val{font-size:16px;font-weight:700}
+.stat-mini-lbl{font-size:10px;color:var(--t2)}
+
+/* CÔNG NỢ TABLE */
+.debt-row-overdue td{background:rgba(239,68,68,.05)}
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div id="toastWrap"></div>
+
+<!-- CONFIRM DIALOG -->
+<div class="confirm-bg" id="confirmBg">
+  <div class="confirm-box">
+    <div class="confirm-icon"><i class="ti ti-trash" id="confirmIcon"></i></div>
+    <div class="confirm-title" id="confirmTitle">Xác nhận xóa</div>
+    <div class="confirm-msg" id="confirmMsg">Bạn có chắc muốn xóa đơn hàng này không? Hành động này không thể hoàn tác.</div>
+    <div class="confirm-actions">
+      <button class="btn" onclick="closeConfirm()">Hủy bỏ</button>
+      <button class="btn btn-danger" id="confirmOkBtn">Xác nhận xóa</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CHI TIẾT / XEM -->
+<div class="modal-bg" id="viewModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <div class="mh">
+      <div><div class="mht" id="viewTitle">Chi tiết đơn hàng</div><div style="font-size:11px;color:var(--t2);margin-top:2px" id="viewSub"></div></div>
+      <div class="ib" onclick="document.getElementById('viewModal').classList.remove('open')" style="border:none"><i class="ti ti-x"></i></div>
+    </div>
+    <div class="mc" id="viewContent"></div>
+    <div class="mfoot">
+      <button class="btn" onclick="document.getElementById('viewModal').classList.remove('open')">Đóng</button>
+      <button class="btn btn-warn" id="viewEditBtn"><i class="ti ti-edit"></i> Chỉnh sửa</button>
+      <button class="btn btn-prim" id="viewReportBtn"><i class="ti ti-file-export"></i> Xuất báo cáo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL THÊM / SỬA ĐƠN HÀNG -->
+<div class="modal-bg" id="editModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" style="width:520px">
+    <div class="mh">
+      <div><div class="mht" id="editModalTitle">Thêm đơn hàng mới</div><div style="font-size:11px;color:var(--t2);margin-top:2px" id="editModalSub">Điền thông tin đơn xuất khẩu</div></div>
+      <div class="ib" onclick="closeEditModal()" style="border:none"><i class="ti ti-x"></i></div>
+    </div>
+    <div class="mc">
+      <div class="frow" style="margin-bottom:12px">
+        <div class="fgroup" style="margin-bottom:0"><label>Mã đơn hàng</label><input class="finp" id="e-id" placeholder="XK-2026-..."></div>
+        <div class="fgroup" style="margin-bottom:0"><label>Khách hàng <span style="color:red">*</span></label><input class="finp" id="e-kh" placeholder="Tên công ty..."></div>
+      </div>
+      <div class="fgroup"><label>Sản phẩm / Thiết bị <span style="color:red">*</span></label><input class="finp" id="e-sp" placeholder="Tên sản phẩm, model, mã thiết bị..."></div>
+      <div class="frow" style="margin-bottom:12px">
+        <div class="fgroup" style="margin-bottom:0">
+          <label>Thị trường xuất khẩu</label>
+          <select class="finp" id="e-tt"><option>Hàn Quốc</option><option>Nhật Bản</option><option>Đài Loan</option><option>Đức</option><option>Khác</option></select>
+        </div>
+        <div class="fgroup" style="margin-bottom:0"><label>Giá trị đơn (VNĐ)</label><input class="finp" id="e-gt" placeholder="420000000" type="number" min="0"></div>
+      </div>
+      <div class="frow" style="margin-bottom:12px">
+        <div class="fgroup" style="margin-bottom:0"><label>Ngày giao hàng</label><input class="finp" id="e-nd" type="date"></div>
+        <div class="fgroup" style="margin-bottom:0">
+          <label>Trạng thái</label>
+          <select class="finp" id="e-ts"><option>Chờ duyệt</option><option>Đang xử lý</option><option>Hoàn tất</option><option>Đã hủy</option></select>
+        </div>
+      </div>
+      <div class="frow" style="margin-bottom:12px">
+        <div class="fgroup" style="margin-bottom:0"><label>Người phụ trách</label><input class="finp" id="e-ptrac" placeholder="Tên nhân viên phụ trách..."></div>
+        <div class="fgroup" style="margin-bottom:0">
+          <label>Phương thức thanh toán</label>
+          <select class="finp" id="e-tt2"><option>Chuyển khoản quốc tế (T/T)</option><option>L/C (Letter of Credit)</option><option>D/P (Documents against Payment)</option><option>Tiền mặt</option></select>
+        </div>
+      </div>
+      <div class="fgroup"><label>Ghi chú / Yêu cầu đặc biệt</label><textarea class="finp" id="e-note" rows="2" placeholder="Yêu cầu đặc biệt, ghi chú vận chuyển, điều kiện giao hàng (FOB/CIF)..." style="resize:vertical"></textarea></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn" onclick="closeEditModal()">Hủy</button>
+      <button class="btn btn-prim" id="editSaveBtn" onclick="saveOrder()"><i class="ti ti-device-floppy"></i> Lưu đơn hàng</button>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT CHÍNH -->
+<div class="sidebar" id="SB">
+  <div class="logo">
+    <div class="li2"><i class="ti ti-settings-2"></i></div>
+    <div class="lt hc">VietMach Corp<small>Máy móc & Xuất khẩu</small></div>
+  </div>
+  <div style="overflow-y:auto;flex:1">
+    <div class="ns hc">Tổng quan</div>
+    <div class="ni act" onclick="gp('pg-dash',this,'Tổng quan')"><i class="ti ti-dashboard"></i><span class="lb hc">Tổng quan</span></div>
+    <div class="ni" onclick="gp('pg-analytics',this,'Phân tích')"><i class="ti ti-chart-line"></i><span class="lb hc">Phân tích</span></div>
+    <div class="ns hc">Kinh doanh</div>
+    <div class="ni" onclick="gp('pg-orders',this,'Đơn hàng xuất khẩu')"><i class="ti ti-shopping-cart"></i><span class="lb hc">Đơn hàng</span><span class="nb hc" id="orderBadge">8</span></div>
+    <div class="ni" onclick="gp('pg-customers',this,'Khách hàng')"><i class="ti ti-users"></i><span class="lb hc">Khách hàng</span></div>
+    <div class="ni" onclick="gp('pg-debt',this,'Quản lý công nợ')"><i class="ti ti-coin"></i><span class="lb hc">Công nợ</span></div>
+    <div class="ni" onclick="gp('pg-inventory',this,'Kho hàng')"><i class="ti ti-building-warehouse"></i><span class="lb hc">Kho hàng</span></div>
+    <div class="ns hc">Vận hành</div>
+    <div class="ni" onclick="gp('pg-calendar',this,'Lịch bảo trì')"><i class="ti ti-calendar"></i><span class="lb hc">Lịch bảo trì</span></div>
+    <div class="ni" onclick="gp('pg-reports',this,'Tạo báo cáo nhanh')"><i class="ti ti-file-text"></i><span class="lb hc">Báo cáo</span></div>
+    <div class="ns hc">Hệ thống</div>
+    <div class="ni" onclick="gp('pg-settings',this,'Cài đặt')"><i class="ti ti-settings"></i><span class="lb hc">Cài đặt</span></div>
+  </div>
+  <div class="sf">
+    <div class="ni" style="margin:0" onclick="toggleSB()"><i class="ti ti-layout-sidebar-left-collapse" id="sbIc"></i><span class="lb hc">Thu gọn</span></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="tb">
+    <div class="tbt" id="ptitle">Tổng quan <small id="pdate"></small></div>
+    <div class="sbox"><i class="ti ti-search" style="font-size:13px;color:var(--t2)"></i><input type="text" placeholder="Tìm kiếm toàn cục..." id="gs" oninput="filterOrd()"></div>
+    <div class="ib" onclick="toggleDark()" title="Tối/Sáng"><i class="ti ti-moon-stars" id="dkIco"></i></div>
+    <div class="ib" style="position:relative" onclick="gp('pg-orders',document.querySelector('.ni[onclick*=pg-orders]'),'Đơn hàng xuất khẩu')"><i class="ti ti-bell"></i><span class="bell-pulse"></span></div>
+    <div style="width:1px;height:20px;background:var(--bd)"></div>
+    <div class="av">NV</div>
+    <div style="line-height:1.2"><div style="font-size:11.5px;font-weight:600">Nhân Viên</div><div style="font-size:10px;color:var(--t2)">Hành chính</div></div>
+  </div>
+
+  <div class="cnt">
+
+    <!-- TỔNG QUAN -->
+    <div class="pg show" id="pg-dash">
+      <div class="kg">
+        <div class="kc" style="border-left:3px solid var(--c1)"><div class="kct"><span class="kcl">Doanh thu tháng</span><div class="kci" style="background:rgba(59,130,246,.1)"><i class="ti ti-currency-dong" style="color:var(--c1)"></i></div></div><div class="kcv" id="kpi-rev">₫ 4,82 tỷ</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+12,4% vs tháng trước</div><div class="spark" id="spk1"></div></div>
+        <div class="kc" style="border-left:3px solid var(--c2)"><div class="kct"><span class="kcl">Đơn xuất khẩu</span><div class="kci" style="background:rgba(16,185,129,.1)"><i class="ti ti-plane" style="color:var(--c2)"></i></div></div><div class="kcv" id="kpi-ord">38 đơn</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+5 đơn so tháng trước</div><div class="spark" id="spk2"></div></div>
+        <div class="kc" style="border-left:3px solid var(--c3)"><div class="kct"><span class="kcl">Khách hàng mới</span><div class="kci" style="background:rgba(245,158,11,.1)"><i class="ti ti-user-plus" style="color:var(--c3)"></i></div></div><div class="kcv">14 KH</div><div class="kct2 td"><i class="ti ti-trending-down" style="font-size:11px"></i>-2 so tháng trước</div><div class="spark" id="spk3"></div></div>
+        <div class="kc" style="border-left:3px solid var(--c4)"><div class="kct"><span class="kcl">Tỷ lệ hoàn tất</span><div class="kci" style="background:rgba(139,92,246,.1)"><i class="ti ti-circle-check" style="color:var(--c4)"></i></div></div><div class="kcv" id="kpi-rate">87,3%</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+3,1% vs Q1</div><div class="spark" id="spk4"></div></div>
+      </div>
+      <div class="r2">
+        <div class="card">
+          <div class="ch"><div><div class="ct">Doanh thu theo tháng — 2026</div><div class="cs">Tỷ VNĐ · Nội địa + Xuất khẩu</div></div><div class="tg"><div class="tgb act" onclick="swRev('bar',this)">Cột</div><div class="tgb" onclick="swRev('line',this)">Đường</div></div></div>
+          <div class="ld" style="margin-bottom:8px"><div class="li"><span class="ld-dot" style="background:#3b82f6"></span>Nội địa</div><div class="li"><span class="ld-dot" style="background:#10b981"></span>Xuất khẩu</div></div>
+          <div style="position:relative;width:100%;height:195px"><canvas id="revC"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div><div class="ct">Mục tiêu tháng 5</div><div class="cs">Đạt 96% kế hoạch</div></div></div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--t2)">Doanh thu</span><strong style="color:var(--c2)">96%</strong></div><div class="prg"><div class="prgf" style="width:96%;background:var(--c2)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--t2)">Đơn hàng</span><strong style="color:var(--c1)">84%</strong></div><div class="prg"><div class="prgf" style="width:84%;background:var(--c1)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--t2)">Khách hàng mới</span><strong style="color:var(--c3)">70%</strong></div><div class="prg"><div class="prgf" style="width:70%;background:var(--c3)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:var(--t2)">XK Hàn Quốc</span><strong style="color:var(--c4)">110%</strong></div><div class="prg"><div class="prgf" style="width:100%;background:var(--c4)"></div></div></div>
+          </div>
+          <div style="position:relative;width:100%;height:130px;margin-top:14px"><canvas id="donutC"></canvas></div>
+          <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px">
+            <div style="display:flex;justify-content:space-between"><div class="li"><span class="ld-dot" style="background:#3b82f6"></span>Đang xử lý</div><strong style="font-size:11px">42%</strong></div>
+            <div style="display:flex;justify-content:space-between"><div class="li"><span class="ld-dot" style="background:#10b981"></span>Hoàn tất</div><strong style="font-size:11px">35%</strong></div>
+            <div style="display:flex;justify-content:space-between"><div class="li"><span class="ld-dot" style="background:#f59e0b"></span>Chờ duyệt</div><strong style="font-size:11px">15%</strong></div>
+            <div style="display:flex;justify-content:space-between"><div class="li"><span class="ld-dot" style="background:#ef4444"></span>Đã hủy</div><strong style="font-size:11px">8%</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="r2b">
+        <div class="card"><div class="ch"><div><div class="ct">Hoạt động gần đây</div><div class="cs">Cập nhật mới nhất</div></div></div><div id="actFeed"></div></div>
+        <div class="card"><div class="ch"><div><div class="ct">Top thị trường xuất khẩu</div><div class="cs">Tháng 5/2026 · Tỷ VNĐ</div></div></div><div style="position:relative;width:100%;height:175px"><canvas id="mktC"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- PHÂN TÍCH -->
+    <div class="pg" id="pg-analytics">
+      <div class="kg">
+        <div class="kc" style="border-left:3px solid var(--c1)"><div class="kct"><span class="kcl">Tổng DT Q2</span><div class="kci" style="background:rgba(59,130,246,.1)"><i class="ti ti-chart-bar" style="color:var(--c1)"></i></div></div><div class="kcv">₫ 14,2 tỷ</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+8,7% vs Q1</div></div>
+        <div class="kc" style="border-left:3px solid var(--c2)"><div class="kct"><span class="kcl">Tỷ lệ hoàn tất</span><div class="kci" style="background:rgba(16,185,129,.1)"><i class="ti ti-circle-check" style="color:var(--c2)"></i></div></div><div class="kcv">87,3%</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+3,1% vs Q1</div></div>
+        <div class="kc" style="border-left:3px solid var(--c3)"><div class="kct"><span class="kcl">GT trung bình/đơn</span><div class="kci" style="background:rgba(245,158,11,.1)"><i class="ti ti-receipt" style="color:var(--c3)"></i></div></div><div class="kcv">₫ 374M</div><div class="kct2 td"><i class="ti ti-trending-down" style="font-size:11px"></i>-2,4% vs Q1</div></div>
+        <div class="kc" style="border-left:3px solid var(--c4)"><div class="kct"><span class="kcl">Thị trường</span><div class="kci" style="background:rgba(139,92,246,.1)"><i class="ti ti-world" style="color:var(--c4)"></i></div></div><div class="kcv">4 nước</div><div class="kct2 tu"><i class="ti ti-plus" style="font-size:11px"></i>Đức — mới thêm</div></div>
+      </div>
+      <div class="r2">
+        <div class="card">
+          <div class="ch"><div><div class="ct">Doanh thu xếp chồng theo thị trường</div><div class="cs">T1–T5/2026</div></div></div>
+          <div class="ld" style="margin-bottom:8px"><div class="li"><span class="ld-dot" style="background:#3b82f6"></span>Hàn Quốc</div><div class="li"><span class="ld-dot" style="background:#10b981"></span>Nhật Bản</div><div class="li"><span class="ld-dot" style="background:#f59e0b"></span>Đài Loan</div><div class="li"><span class="ld-dot" style="background:#8b5cf6"></span>Đức</div></div>
+          <div style="position:relative;width:100%;height:200px"><canvas id="mktStack"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div><div class="ct">Cơ cấu thị trường</div><div class="cs">% giá trị xuất khẩu</div></div></div>
+          <div style="position:relative;width:100%;height:130px"><canvas id="mktPie"></canvas></div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px"><span style="color:var(--t2)">Hàn Quốc</span><strong>45%</strong></div><div class="prg"><div class="prgf" style="width:45%;background:#3b82f6"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px"><span style="color:var(--t2)">Nhật Bản</span><strong>28%</strong></div><div class="prg"><div class="prgf" style="width:28%;background:#10b981"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px"><span style="color:var(--t2)">Đài Loan</span><strong>18%</strong></div><div class="prg"><div class="prgf" style="width:18%;background:#f59e0b"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px"><span style="color:var(--t2)">Đức</span><strong>9%</strong></div><div class="prg"><div class="prgf" style="width:9%;background:#8b5cf6"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ĐƠN HÀNG -->
+    <div class="pg" id="pg-orders">
+      <div class="kg">
+        <div class="kc" style="border-left:3px solid var(--c1)"><div class="kct"><span class="kcl">Tổng đơn</span><div class="kci" style="background:rgba(59,130,246,.1)"><i class="ti ti-list" style="color:var(--c1)"></i></div></div><div class="kcv" id="kpiTotal">—</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>Tháng 5/2026</div></div>
+        <div class="kc" style="border-left:3px solid var(--c3)"><div class="kct"><span class="kcl">Chờ duyệt</span><div class="kci" style="background:rgba(245,158,11,.1)"><i class="ti ti-clock" style="color:var(--c3)"></i></div></div><div class="kcv" id="kpiPend">—</div><div class="kct2 td"><i class="ti ti-alert-circle" style="font-size:11px"></i>Cần xử lý sớm</div></div>
+        <div class="kc" style="border-left:3px solid var(--c2)"><div class="kct"><span class="kcl">Hoàn tất</span><div class="kci" style="background:rgba(16,185,129,.1)"><i class="ti ti-circle-check" style="color:var(--c2)"></i></div></div><div class="kcv" id="kpiDone">—</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>Tỷ lệ tốt</div></div>
+        <div class="kc" style="border-left:3px solid var(--c5)"><div class="kct"><span class="kcl">Tổng giá trị</span><div class="kci" style="background:rgba(239,68,68,.1)"><i class="ti ti-currency-dong" style="color:var(--c5)"></i></div></div><div class="kcv" id="kpiVal">—</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>Tháng này</div></div>
+      </div>
+      <div class="ts">
+        <div class="bulk-bar hidden" id="bulkBar">
+          <i class="ti ti-checkbox"></i>
+          <span id="bulkCount">0 đơn được chọn</span>
+          <button class="btn btn-sm btn-danger" onclick="bulkDelete()" style="margin-left:8px"><i class="ti ti-trash"></i> Xóa đã chọn</button>
+          <button class="btn btn-sm btn-warn" onclick="bulkChangeStatus('Hoàn tất')" style="margin-left:4px"><i class="ti ti-check"></i> Đánh dấu Hoàn tất</button>
+          <button class="btn btn-sm" onclick="clearSelect()" style="margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)"><i class="ti ti-x"></i> Bỏ chọn</button>
+        </div>
+        <div class="ttb">
+          <div class="ttbt">Danh sách đơn hàng xuất khẩu</div>
+          <div class="sbox" style="width:140px"><i class="ti ti-search" style="font-size:12px;color:var(--t2)"></i><input type="text" placeholder="Tìm kiếm..." id="osearch" oninput="filterOrd()"></div>
+          <select class="fs" id="stF" onchange="filterOrd()"><option value="">Tất cả</option><option>Hoàn tất</option><option>Đang xử lý</option><option>Chờ duyệt</option><option>Đã hủy</option></select>
+          <select class="fs" id="ctF" onchange="filterOrd()"><option value="">Tất cả TT</option><option>Hàn Quốc</option><option>Nhật Bản</option><option>Đài Loan</option><option>Đức</option></select>
+          <button class="btn btn-prim btn-sm" onclick="openAddModal()"><i class="ti ti-plus"></i> Thêm đơn</button>
+          <div class="export-wrap">
+            <button class="btn btn-sm" onclick="toggleExportMenu()" id="exportBtn"><i class="ti ti-download"></i> Xuất file</button>
+            <div class="export-menu" id="exportMenu">
+              <div class="export-item" onclick="exportCSV()"><i class="ti ti-file-spreadsheet"></i> Xuất CSV (Excel)</div>
+              <div class="export-item" onclick="exportJSON()"><i class="ti ti-file-code"></i> Xuất JSON</div>
+              <div class="export-item" onclick="printTable()"><i class="ti ti-printer"></i> In bảng</div>
+            </div>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="tbl" id="ordTbl">
+            <thead><tr>
+              <th style="width:36px"><input type="checkbox" class="cb" id="selectAll" onchange="toggleSelectAll(this)"></th>
+              <th onclick="sortO(0)">Mã đơn <span style="opacity:.4;font-size:9px">↕</span></th>
+              <th onclick="sortO(1)">Khách hàng <span style="opacity:.4;font-size:9px">↕</span></th>
+              <th onclick="sortO(2)">Sản phẩm <span style="opacity:.4;font-size:9px">↕</span></th>
+              <th onclick="sortO(3)">Thị trường <span style="opacity:.4;font-size:9px">↕</span></th>
+              <th onclick="sortO(4)">Giá trị <span style="opacity:.4;font-size:9px">↕</span></th>
+              <th onclick="sortO(5)">Ngày giao <span style="opacity:.4;font-size:9px">↕</span></th>
+              <th onclick="sortO(6)">Trạng thái <span style="opacity:.4;font-size:9px">↕</span></th>
+              <th style="text-align:center">Thao tác</th>
+            </tr></thead>
+            <tbody id="ordBody"></tbody>
+          </table>
+        </div>
+        <div class="pag">
+          <div class="pi" id="ordPI">Hiển thị 0 đơn</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:11px;color:var(--t2)">Mỗi trang:</span>
+            <select class="fs" id="perPage" onchange="renderCurrentPage()"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="50">Tất cả</option></select>
+          </div>
+          <div class="pbs" id="pagBtns"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KHÁCH HÀNG -->
+    <div class="pg" id="pg-customers">
+      <div class="kg">
+        <div class="kc" style="border-left:3px solid var(--c1)"><div class="kct"><span class="kcl">Tổng KH</span><div class="kci" style="background:rgba(59,130,246,.1)"><i class="ti ti-users" style="color:var(--c1)"></i></div></div><div class="kcv">47 KH</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+14 mới 2026</div></div>
+        <div class="kc" style="border-left:3px solid var(--c3)"><div class="kct"><span class="kcl">KH VIP</span><div class="kci" style="background:rgba(245,158,11,.1)"><i class="ti ti-star" style="color:var(--c3)"></i></div></div><div class="kcv">8 KH</div><div class="kct2 tu"><i class="ti ti-check" style="font-size:11px"></i>Ổn định</div></div>
+        <div class="kc" style="border-left:3px solid var(--c2)"><div class="kct"><span class="kcl">Tái mua hàng</span><div class="kci" style="background:rgba(16,185,129,.1)"><i class="ti ti-refresh" style="color:var(--c2)"></i></div></div><div class="kcv">73%</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+5% vs 2025</div></div>
+        <div class="kc" style="border-left:3px solid var(--c4)"><div class="kct"><span class="kcl">Quốc gia</span><div class="kci" style="background:rgba(139,92,246,.1)"><i class="ti ti-world" style="color:var(--c4)"></i></div></div><div class="kcv">4 nước</div><div class="kct2 tu"><i class="ti ti-plus" style="font-size:11px"></i>Đức — mới</div></div>
+      </div>
+      <div class="ts">
+        <div class="ttb"><div class="ttbt">Danh sách khách hàng</div></div>
+        <table class="tbl">
+          <thead><tr><th>Khách hàng</th><th>Quốc gia</th><th>Phân loại</th><th>Tổng đơn</th><th>Doanh thu</th><th>Mua gần nhất</th><th>Thanh toán</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Hyundai Machinery Co.</strong></td><td>🇰🇷 Hàn Quốc</td><td><span class="badge by">⭐ VIP</span></td><td>12</td><td style="font-weight:700">₫ 2,4 tỷ</td><td>07/05/2026</td><td><span class="badge bg">Đúng hạn</span></td></tr>
+            <tr><td><strong>LG Electronics</strong></td><td>🇰🇷 Hàn Quốc</td><td><span class="badge by">⭐ VIP</span></td><td>7</td><td style="font-weight:700">₫ 1,6 tỷ</td><td>05/05/2026</td><td><span class="badge bg">Đúng hạn</span></td></tr>
+            <tr><td><strong>Mitsubishi Corporation</strong></td><td>🇯🇵 Nhật Bản</td><td><span class="badge by">⭐ VIP</span></td><td>9</td><td style="font-weight:700">₫ 1,9 tỷ</td><td>02/05/2026</td><td><span class="badge bg">Đúng hạn</span></td></tr>
+            <tr><td><strong>Toyota Industries</strong></td><td>🇯🇵 Nhật Bản</td><td><span class="badge bb">Thường xuyên</span></td><td>5</td><td style="font-weight:700">₫ 975M</td><td>03/05/2026</td><td><span class="badge bg">Đúng hạn</span></td></tr>
+            <tr><td><strong>TSMC Equipment</strong></td><td>🇹🇼 Đài Loan</td><td><span class="badge bb">Thường xuyên</span></td><td>6</td><td style="font-weight:700">₫ 1,1 tỷ</td><td>08/05/2026</td><td><span class="badge bg">Đúng hạn</span></td></tr>
+            <tr><td><strong>Foxconn Technology</strong></td><td>🇹🇼 Đài Loan</td><td><span class="badge bb">Thường xuyên</span></td><td>4</td><td style="font-weight:700">₫ 830M</td><td>01/05/2026</td><td><span class="badge by">Trễ 3 ngày</span></td></tr>
+            <tr><td><strong>BASF Engineering</strong></td><td>🇩🇪 Đức</td><td><span class="badge bp">Mới</span></td><td>2</td><td style="font-weight:700">₫ 275M</td><td>04/05/2026</td><td><span class="badge bg">Đúng hạn</span></td></tr>
+            <tr><td><strong>Siemens AG</strong></td><td>🇩🇪 Đức</td><td><span class="badge bp">Mới</span></td><td>1</td><td style="font-weight:700">₫ 145M</td><td>22/04/2026</td><td><span class="badge bg">Đúng hạn</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CÔNG NỢ -->
+    <div class="pg" id="pg-debt">
+      <div class="kg">
+        <div class="kc" style="border-left:3px solid var(--c5)"><div class="kct"><span class="kcl">Tổng công nợ</span><div class="kci" style="background:rgba(239,68,68,.1)"><i class="ti ti-coin" style="color:var(--c5)"></i></div></div><div class="kcv">₫ 3,2 tỷ</div><div class="kct2 td"><i class="ti ti-alert-circle" style="font-size:11px"></i>Cần theo dõi</div></div>
+        <div class="kc" style="border-left:3px solid var(--c3)"><div class="kct"><span class="kcl">Quá hạn thanh toán</span><div class="kci" style="background:rgba(245,158,11,.1)"><i class="ti ti-clock" style="color:var(--c3)"></i></div></div><div class="kcv">₫ 530M</div><div class="kct2 td"><i class="ti ti-trending-up" style="font-size:11px"></i>2 KH chậm</div></div>
+        <div class="kc" style="border-left:3px solid var(--c2)"><div class="kct"><span class="kcl">Đã thu tháng này</span><div class="kci" style="background:rgba(16,185,129,.1)"><i class="ti ti-circle-check" style="color:var(--c2)"></i></div></div><div class="kcv">₫ 1,8 tỷ</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+15% vs T4</div></div>
+        <div class="kc" style="border-left:3px solid var(--c1)"><div class="kct"><span class="kcl">Sắp đến hạn (7 ngày)</span><div class="kci" style="background:rgba(59,130,246,.1)"><i class="ti ti-calendar" style="color:var(--c1)"></i></div></div><div class="kcv">₫ 975M</div><div class="kct2 tu"><i class="ti ti-bell" style="font-size:11px"></i>3 đơn hàng</div></div>
+      </div>
+      <div class="ts">
+        <div class="ttb"><div class="ttbt">Bảng theo dõi công nợ</div><span class="badge br">2 quá hạn</span></div>
+        <table class="tbl">
+          <thead><tr><th>Khách hàng</th><th>Số đơn</th><th>Tổng nợ</th><th>Đã thanh toán</th><th>Còn lại</th><th>Hạn thanh toán</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Foxconn Technology</strong></td><td>XK-2026-031</td><td>₫ 530M</td><td>₫ 0</td><td style="font-weight:700;color:var(--c5)">₫ 530M</td><td>04/05/2026</td><td><span class="badge br">Quá hạn 4 ngày</span></td><td><button class="btn btn-sm btn-prim" onclick="showToast('Đã gửi nhắc nhở thanh toán đến Foxconn Technology','success')"><i class="ti ti-send"></i> Nhắc nợ</button></td></tr>
+            <tr class="debt-row-overdue"><td><strong>Samsung Heavy Ind.</strong></td><td>XK-2026-037</td><td>₫ 185M</td><td>₫ 100M</td><td style="font-weight:700;color:var(--c3)">₫ 85M</td><td>10/05/2026</td><td><span class="badge by">Còn 2 ngày</span></td><td><button class="btn btn-sm btn-warn" onclick="showToast('Đã gửi nhắc nhở đến Samsung Heavy','info')"><i class="ti ti-send"></i> Nhắc nợ</button></td></tr>
+            <tr><td><strong>Hyundai Machinery</strong></td><td>XK-2026-038</td><td>₫ 420M</td><td>₫ 210M</td><td style="font-weight:700;color:var(--c3)">₫ 210M</td><td>15/05/2026</td><td><span class="badge bb">Còn 7 ngày</span></td><td><button class="btn btn-sm" onclick="showToast('Lưu ý: Hyundai còn ₫210M đến 15/05','info')"><i class="ti ti-eye"></i> Theo dõi</button></td></tr>
+            <tr><td><strong>LG Electronics</strong></td><td>XK-2026-033</td><td>₫ 890M</td><td>₫ 445M</td><td style="font-weight:700">₫ 445M</td><td>25/05/2026</td><td><span class="badge bg">Đúng tiến độ</span></td><td><button class="btn btn-sm" onclick="showToast('LG Electronics đang thanh toán đúng tiến độ','success')"><i class="ti ti-eye"></i> Theo dõi</button></td></tr>
+            <tr><td><strong>TSMC Equipment</strong></td><td>XK-2026-035</td><td>₫ 310M</td><td>₫ 310M</td><td style="font-weight:700;color:var(--c2)">₫ 0</td><td>08/05/2026</td><td><span class="badge bg">Đã thanh toán</span></td><td><span style="font-size:11px;color:var(--t2)">Hoàn tất</span></td></tr>
+          </tbody>
+        </table>
+        <div style="padding:10px 13px;border-top:1px solid var(--bd);display:flex;justify-content:flex-end;gap:8px">
+          <button class="btn btn-sm" onclick="exportDebtCSV()"><i class="ti ti-download"></i> Xuất báo cáo công nợ CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- KHO HÀNG -->
+    <div class="pg" id="pg-inventory">
+      <div class="kg">
+        <div class="kc" style="border-left:3px solid var(--c1)"><div class="kct"><span class="kcl">Tổng SKU</span><div class="kci" style="background:rgba(59,130,246,.1)"><i class="ti ti-package" style="color:var(--c1)"></i></div></div><div class="kcv">86 SP</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+4 mới</div></div>
+        <div class="kc" style="border-left:3px solid var(--c5)"><div class="kct"><span class="kcl">Tồn kho thấp</span><div class="kci" style="background:rgba(239,68,68,.1)"><i class="ti ti-alert-triangle" style="color:var(--c5)"></i></div></div><div class="kcv">7 SP</div><div class="kct2 td"><i class="ti ti-alert-circle" style="font-size:11px"></i>Cần nhập</div></div>
+        <div class="kc" style="border-left:3px solid var(--c2)"><div class="kct"><span class="kcl">Xuất kho tháng</span><div class="kci" style="background:rgba(16,185,129,.1)"><i class="ti ti-truck" style="color:var(--c2)"></i></div></div><div class="kcv">54 SP</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+12</div></div>
+        <div class="kc" style="border-left:3px solid var(--c3)"><div class="kct"><span class="kcl">Giá trị kho</span><div class="kci" style="background:rgba(245,158,11,.1)"><i class="ti ti-building-warehouse" style="color:var(--c3)"></i></div></div><div class="kcv">₫ 18,4 tỷ</div><div class="kct2 tu"><i class="ti ti-trending-up" style="font-size:11px"></i>+2,1 tỷ</div></div>
+      </div>
+      <div class="r2">
+        <div class="ts">
+          <div class="ttb"><div class="ttbt">Danh mục tồn kho</div><span class="badge br">7 cần nhập</span></div>
+          <table class="tbl">
+            <thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Tồn kho</th><th>Trạng thái</th><th>Mức tồn</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Robot hàn RH-6</strong></td><td>Robot CN</td><td>2 đv</td><td><span class="badge br">Tồn thấp</span></td><td><div style="width:80px"><div class="prg"><div class="prgf" style="width:13%;background:#ef4444"></div></div></div></td></tr>
+              <tr><td><strong>Máy tiện CNC MT-1000</strong></td><td>Máy CNC</td><td>5 đv</td><td><span class="badge by">Trung bình</span></td><td><div style="width:80px"><div class="prg"><div class="prgf" style="width:33%;background:#f59e0b"></div></div></div></td></tr>
+              <tr><td><strong>Máy ép thủy lực HY-500</strong></td><td>Máy ép</td><td>12 đv</td><td><span class="badge bg">Đủ hàng</span></td><td><div style="width:80px"><div class="prg"><div class="prgf" style="width:80%;background:#10b981"></div></div></div></td></tr>
+              <tr><td><strong>Thiết bị lọc khí FG-80</strong></td><td>TB lọc</td><td>18 đv</td><td><span class="badge bg">Đủ hàng</span></td><td><div style="width:80px"><div class="prg"><div class="prgf" style="width:90%;background:#10b981"></div></div></div></td></tr>
+              <tr><td><strong>Băng tải CT-200</strong></td><td>Vận chuyển</td><td>3 đv</td><td><span class="badge by">Trung bình</span></td><td><div style="width:80px"><div class="prg"><div class="prgf" style="width:20%;background:#f59e0b"></div></div></div></td></tr>
+              <tr><td><strong>Xe nâng điện XN-3T</strong></td><td>Xe nâng</td><td>8 đv</td><td><span class="badge bg">Đủ hàng</span></td><td><div style="width:80px"><div class="prg"><div class="prgf" style="width:65%;background:#10b981"></div></div></div></td></tr>
+              <tr><td><strong>Máy dập DA-100</strong></td><td>Máy dập</td><td>1 đv</td><td><span class="badge br">Tồn thấp</span></td><td><div style="width:80px"><div class="prg"><div class="prgf" style="width:6%;background:#ef4444"></div></div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="ch"><div><div class="ct">Xuất / Nhập kho theo tháng</div><div class="cs">T1–T5/2026</div></div></div>
+          <div style="position:relative;width:100%;height:260px"><canvas id="invC"></canvas></div>
+          <div class="ld" style="margin-top:8px"><div class="li"><span class="ld-dot" style="background:#3b82f6"></span>Xuất kho</div><div class="li"><span class="ld-dot" style="background:#10b981"></span>Nhập kho</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LỊCH BẢO TRÌ -->
+    <div class="pg" id="pg-calendar">
+      <div class="r2">
+        <div class="card">
+          <div class="ch"><div><div class="ct">Lịch bảo trì tháng 5/2026</div><div class="cs">Chấm màu = có lịch bảo trì</div></div></div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="card">
+          <div class="ch"><div><div class="ct">Tiến độ bảo trì</div><div class="cs">6 đơn đang xử lý</div></div><span class="badge bb">6 đang làm</span></div>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div class="af-item"><div class="af-ic" style="background:rgba(59,130,246,.1)"><i class="ti ti-cpu" style="color:var(--c1)"></i></div><div class="af-main"><div class="af-txt"><strong>M-CNC-01</strong> Máy tiện CNC MT-1000</div><div style="font-size:10px;color:var(--t2);margin-top:1px">KTV: Nguyễn Văn Hùng · 05–10/05</div><div style="margin-top:4px;display:flex;align-items:center;gap:6px"><div class="prg" style="width:100px"><div class="prgf" style="width:50%;background:var(--c1)"></div></div><span style="font-size:10px;color:var(--t2)">50%</span></div></div><span class="badge bb">Đang làm</span></div>
+            <div class="af-item"><div class="af-ic" style="background:rgba(245,158,11,.1)"><i class="ti ti-tool" style="color:var(--c3)"></i></div><div class="af-main"><div class="af-txt"><strong>M-RB-03</strong> Robot hàn RH-6 #3</div><div style="font-size:10px;color:var(--t2);margin-top:1px">KTV: Trần Minh Tuấn · 04–08/05</div><div style="margin-top:4px;display:flex;align-items:center;gap:6px"><div class="prg" style="width:100px"><div class="prgf" style="width:75%;background:var(--c3)"></div></div><span style="font-size:10px;color:var(--t2)">75%</span></div></div><span class="badge by">Chờ phụ tùng</span></div>
+            <div class="af-item"><div class="af-ic" style="background:rgba(16,185,129,.1)"><i class="ti ti-settings" style="color:var(--c2)"></i></div><div class="af-main"><div class="af-txt"><strong>M-EP-02</strong> Máy ép HY-500 #2</div><div style="font-size:10px;color:var(--t2);margin-top:1px">KTV: Lê Quốc Bảo · 06–12/05</div><div style="margin-top:4px;display:flex;align-items:center;gap:6px"><div class="prg" style="width:100px"><div class="prgf" style="width:20%;background:var(--c2)"></div></div><span style="font-size:10px;color:var(--t2)">20%</span></div></div><span class="badge bb">Đang làm</span></div>
+            <div class="af-item"><div class="af-ic" style="background:rgba(16,185,129,.1)"><i class="ti ti-circle-check" style="color:var(--c2)"></i></div><div class="af-main"><div class="af-txt"><strong>M-BT-05</strong> Băng tải CT-200 #5</div><div style="font-size:10px;color:var(--t2);margin-top:1px">KTV: Phạm Thị Lan · 07–09/05</div><div style="margin-top:4px;display:flex;align-items:center;gap:6px"><div class="prg" style="width:100px"><div class="prgf" style="width:100%;background:var(--c2)"></div></div><span style="font-size:10px;color:var(--t2)">100%</span></div></div><span class="badge bg">Xong</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BÁO CÁO -->
+    <div class="pg" id="pg-reports">
+      <div class="card">
+        <div class="ch"><div><div class="ct">Tạo báo cáo nhanh — VI / EN / 한국어</div><div class="cs">6 loại báo cáo chuẩn 3 ngôn ngữ cho đối tác Hàn Quốc</div></div></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px">
+          <div class="rpt-card" style="border-top:3px solid var(--c1)" onclick="showToast('Mở file trong Claude.ai để tạo báo cáo 3 ngôn ngữ đầy đủ!','info')"><div style="width:30px;height:30px;background:rgba(59,130,246,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:7px"><i class="ti ti-file-check" style="color:var(--c1);font-size:15px"></i></div><div style="font-size:12px;font-weight:600;margin-bottom:2px">Kiểm tra sản phẩm</div><div style="font-size:10.5px;color:var(--t2)">Product Inspection</div><div style="font-size:10px;color:var(--t2)">제품 검사 보고서</div></div>
+          <div class="rpt-card" style="border-top:3px solid var(--c2)" onclick="showToast('Mở file trong Claude.ai để tạo báo cáo 3 ngôn ngữ đầy đủ!','info')"><div style="width:30px;height:30px;background:rgba(16,185,129,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:7px"><i class="ti ti-device-desktop-check" style="color:var(--c2);font-size:15px"></i></div><div style="font-size:12px;font-weight:600;margin-bottom:2px">Cài đặt máy</div><div style="font-size:10.5px;color:var(--t2)">Machine Setup Report</div><div style="font-size:10px;color:var(--t2)">기계 설치 보고서</div></div>
+          <div class="rpt-card" style="border-top:3px solid var(--c3)" onclick="showToast('Mở file trong Claude.ai để tạo báo cáo 3 ngôn ngữ đầy đủ!','info')"><div style="width:30px;height:30px;background:rgba(245,158,11,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:7px"><i class="ti ti-tool" style="color:var(--c3);font-size:15px"></i></div><div style="font-size:12px;font-weight:600;margin-bottom:2px">Sửa chữa máy</div><div style="font-size:10.5px;color:var(--t2)">Machine Repair Report</div><div style="font-size:10px;color:var(--t2)">기계 수리 보고서</div></div>
+          <div class="rpt-card" style="border-top:3px solid var(--c4)" onclick="showToast('Mở file trong Claude.ai để tạo báo cáo 3 ngôn ngữ đầy đủ!','info')"><div style="width:30px;height:30px;background:rgba(139,92,246,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:7px"><i class="ti ti-versions" style="color:var(--c4);font-size:15px"></i></div><div style="font-size:12px;font-weight:600;margin-bottom:2px">So sánh mẫu SP</div><div style="font-size:10.5px;color:var(--t2)">Sample Comparison</div><div style="font-size:10px;color:var(--t2)">샘플 비교 보고서</div></div>
+          <div class="rpt-card" style="border-top:3px solid var(--c5)" onclick="showToast('Mở file trong Claude.ai để tạo báo cáo 3 ngôn ngữ đầy đủ!','info')"><div style="width:30px;height:30px;background:rgba(239,68,68,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:7px"><i class="ti ti-box" style="color:var(--c5);font-size:15px"></i></div><div style="font-size:12px;font-weight:600;margin-bottom:2px">Thiết kế đóng gói</div><div style="font-size:10.5px;color:var(--t2)">Packaging Design</div><div style="font-size:10px;color:var(--t2)">포장 설계 보고서</div></div>
+          <div class="rpt-card" style="border-top:3px solid var(--c6)" onclick="showToast('Mở file trong Claude.ai để tạo báo cáo 3 ngôn ngữ đầy đủ!','info')"><div style="width:30px;height:30px;background:rgba(236,72,153,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:7px"><i class="ti ti-chart-bar" style="color:var(--c6);font-size:15px"></i></div><div style="font-size:12px;font-weight:600;margin-bottom:2px">Báo cáo doanh thu</div><div style="font-size:10.5px;color:var(--t2)">Revenue Report</div><div style="font-size:10px;color:var(--t2)">매출 보고서</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CÀI ĐẶT -->
+    <div class="pg" id="pg-settings">
+      <div class="card">
+        <div class="ch"><div><div class="ct">Cài đặt hệ thống</div><div class="cs">VietMach Dashboard v4.0</div></div></div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px;background:var(--sf2);border-radius:8px"><div><div style="font-size:12.5px;font-weight:500">Chế độ tối</div><div style="font-size:10.5px;color:var(--t2)">Bật/tắt giao diện tối</div></div><div onclick="toggleDark()" style="width:38px;height:20px;background:var(--ac);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;padding:2px"><div style="width:16px;height:16px;background:#fff;border-radius:50%"></div></div></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px;background:var(--sf2);border-radius:8px"><div><div style="font-size:12.5px;font-weight:500">Ngôn ngữ báo cáo</div><div style="font-size:10.5px;color:var(--t2)">VI / EN / 한국어</div></div><select class="fs"><option>Tiếng Việt</option><option>English</option><option>한국어</option></select></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px;background:var(--sf2);border-radius:8px"><div><div style="font-size:12.5px;font-weight:500">Đối tác xuất khẩu</div><div style="font-size:10.5px;color:var(--t2)">Hàn Quốc · Nhật Bản · Đài Loan · Đức</div></div><span class="badge bg">4 thị trường</span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px;background:var(--sf2);border-radius:8px">
+            <div><div style="font-size:12.5px;font-weight:500">Dữ liệu đơn hàng</div><div style="font-size:10.5px;color:var(--t2)">Lưu trữ tự động trong trình duyệt (localStorage)</div></div>
+            <button class="btn btn-sm btn-danger" onclick="clearData()"><i class="ti ti-trash"></i> Xóa dữ liệu</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:11px;background:var(--sf2);border-radius:8px"><div><div style="font-size:12.5px;font-weight:500">Phiên bản</div><div style="font-size:10.5px;color:var(--t2)">Dashboard v4.0 — VietMach Corp</div></div><span class="badge bp">v4.0</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end cnt -->
+</div><!-- end main -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ============================================================
+// DATA & STATE
+// ============================================================
+const DEFAULT_ORDERS = [
+  {id:'XK-2026-038',kh:'Hyundai Machinery',sp:'Máy ép thủy lực HY-500',tt:'Hàn Quốc',gt:420000000,nd:'15/05/2026',ts:'Đang xử lý',ptrac:'Nguyễn Văn An',tt2:'T/T',note:'Giao FOB Cảng Hải Phòng'},
+  {id:'XK-2026-037',kh:'Samsung Heavy Ind.',sp:'Băng tải công nghiệp CT-200',tt:'Hàn Quốc',gt:185000000,nd:'12/05/2026',ts:'Hoàn tất',ptrac:'Trần Thị Bình',tt2:'L/C',note:''},
+  {id:'XK-2026-036',kh:'Mitsubishi Corp.',sp:'Máy tiện CNC MT-1000',tt:'Nhật Bản',gt:650000000,nd:'20/05/2026',ts:'Chờ duyệt',ptrac:'Lê Văn Cường',tt2:'T/T',note:'Chờ xác nhận kỹ thuật từ phía Nhật'},
+  {id:'XK-2026-035',kh:'TSMC Equipment',sp:'Máy phun áp lực PA-300',tt:'Đài Loan',gt:310000000,nd:'08/05/2026',ts:'Hoàn tất',ptrac:'Nguyễn Văn An',tt2:'D/P',note:''},
+  {id:'XK-2026-034',kh:'BASF Engineering',sp:'Thiết bị lọc khí FG-80',tt:'Đức',gt:275000000,nd:'30/05/2026',ts:'Đang xử lý',ptrac:'Phạm Thị Dung',tt2:'T/T',note:'CIF cảng Hamburg'},
+  {id:'XK-2026-033',kh:'LG Electronics',sp:'Robot hàn tự động RH-6',tt:'Hàn Quốc',gt:890000000,nd:'25/05/2026',ts:'Đang xử lý',ptrac:'Trần Thị Bình',tt2:'L/C',note:'Kiểm tra chất lượng trước khi xuất'},
+  {id:'XK-2026-032',kh:'Toyota Industries',sp:'Xe nâng điện XN-3T',tt:'Nhật Bản',gt:195000000,nd:'03/05/2026',ts:'Hoàn tất',ptrac:'Lê Văn Cường',tt2:'T/T',note:''},
+  {id:'XK-2026-031',kh:'Foxconn Tech',sp:'Máy dập tự động DA-100',tt:'Đài Loan',gt:530000000,nd:'01/05/2026',ts:'Đã hủy',ptrac:'Nguyễn Văn An',tt2:'T/T',note:'Khách hủy do thay đổi dây chuyền sản xuất'},
+  {id:'XK-2026-030',kh:'Kia Motors',sp:'Máy ép phun nhựa EP-200',tt:'Hàn Quốc',gt:360000000,nd:'28/04/2026',ts:'Hoàn tất',ptrac:'Phạm Thị Dung',tt2:'L/C',note:''},
+  {id:'XK-2026-029',kh:'Siemens AG',sp:'Biến tần điều tốc BT-55kW',tt:'Đức',gt:145000000,nd:'22/04/2026',ts:'Hoàn tất',ptrac:'Trần Thị Bình',tt2:'T/T',note:''},
+];
+
+let orders = JSON.parse(localStorage.getItem('vietmach_orders') || 'null') || JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+let editingId = null;
+let sortCol = -1, sortDir = 1;
+let currentPage = 1;
+let selectedIds = new Set();
+let confirmCallback = null;
+
+function saveToStorage() {
+  localStorage.setItem('vietmach_orders', JSON.stringify(orders));
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, type='info', duration=3000) {
+  const icons = {success:'ti-circle-check', error:'ti-circle-x', info:'ti-info-circle', warning:'ti-alert-triangle'};
+  const wrap = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<div class="toast-icon"><i class="ti ${icons[type]||icons.info}"></i></div><div style="flex:1">${msg}</div><div class="toast-close" onclick="this.parentElement.remove()"><i class="ti ti-x"></i></div>`;
+  wrap.appendChild(t);
+  setTimeout(() => t.classList.add('show'), 10);
+  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, duration);
+}
+
+// ============================================================
+// CONFIRM DIALOG
+// ============================================================
+function showConfirm(title, msg, cb, icon='ti-trash', btnTxt='Xác nhận xóa', btnClass='btn-danger') {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmMsg').textContent = msg;
+  document.getElementById('confirmIcon').className = 'ti '+icon;
+  const okBtn = document.getElementById('confirmOkBtn');
+  okBtn.textContent = btnTxt;
+  okBtn.className = 'btn ' + btnClass;
+  confirmCallback = cb;
+  document.getElementById('confirmBg').classList.add('open');
+}
+function closeConfirm() { document.getElementById('confirmBg').classList.remove('open'); confirmCallback = null; }
+document.getElementById('confirmOkBtn').onclick = () => { if(confirmCallback) confirmCallback(); closeConfirm(); };
+document.getElementById('confirmBg').onclick = (e) => { if(e.target===document.getElementById('confirmBg')) closeConfirm(); };
+
+// ============================================================
+// FORMAT HELPERS
+// ============================================================
+function fmtGt(v) { return '₫ ' + Number(v).toLocaleString('vi-VN'); }
+function getBadge(ts) { return {Hoàn tất:'bg','Đang xử lý':'bb','Chờ duyệt':'by','Đã hủy':'br'}[ts]||'bb'; }
+function nextId() {
+  const nums = orders.map(o => parseInt(o.id.split('-').pop())).filter(n=>!isNaN(n));
+  return 'XK-2026-' + String(Math.max(0,...nums)+1).padStart(3,'0');
+}
+
+// ============================================================
+// RENDER TABLE
+// ============================================================
+function getFiltered() {
+  const q = ((document.getElementById('gs')||{}).value||'').toLowerCase() + ((document.getElementById('osearch')||{}).value||'').toLowerCase();
+  const sf = (document.getElementById('stF')||{}).value||'';
+  const cf = (document.getElementById('ctF')||{}).value||'';
+  let dd = orders.filter(r =>
+    (!q || (r.id+r.kh+r.sp+r.tt).toLowerCase().includes(q)) &&
+    (!sf || r.ts===sf) &&
+    (!cf || r.tt===cf)
+  );
+  if(sortCol>=0) {
+    const ks=['id','kh','sp','tt','gt','nd','ts'];
+    dd.sort((a,b)=>sortDir*(a[ks[sortCol]]<b[ks[sortCol]]?-1:1));
+  }
+  return dd;
+}
+
+function renderCurrentPage() {
+  const filtered = getFiltered();
+  const perPageEl = document.getElementById('perPage');
+  const perPage = perPageEl ? (perPageEl.value==='50'?Infinity:parseInt(perPageEl.value)) : 10;
+  const total = filtered.length;
+  const pages = perPage===Infinity ? 1 : Math.ceil(total/perPage);
+  if(currentPage>pages) currentPage=1;
+  const start = perPage===Infinity ? 0 : (currentPage-1)*perPage;
+  const end = perPage===Infinity ? total : Math.min(start+perPage,total);
+  const slice = filtered.slice(start, end);
+
+  const body = document.getElementById('ordBody');
+  if(!body) return;
+
+  body.innerHTML = slice.map(r => `
+    <tr class="${selectedIds.has(r.id)?'selected':''}">
+      <td><input type="checkbox" class="cb row-cb" data-id="${r.id}" ${selectedIds.has(r.id)?'checked':''} onchange="toggleSelect('${r.id}',this.checked)"></td>
+      <td style="font-weight:700;color:var(--ac);cursor:pointer" onclick="viewOrder('${r.id}')">${r.id}</td>
+      <td>${r.kh}</td>
+      <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${r.sp}">${r.sp}</td>
+      <td>${r.tt}</td>
+      <td style="font-weight:700">${fmtGt(r.gt)}</td>
+      <td>${r.nd}</td>
+      <td>
+        <select class="status-sel badge ${getBadge(r.ts)}" onchange="quickChangeStatus('${r.id}',this.value)" title="Đổi trạng thái nhanh">
+          ${['Chờ duyệt','Đang xử lý','Hoàn tất','Đã hủy'].map(s=>`<option ${r.ts===s?'selected':''} value="${s}">${s}</option>`).join('')}
+        </select>
+      </td>
+      <td style="text-align:center;white-space:nowrap">
+        <div class="action-btn" onclick="viewOrder('${r.id}')" title="Xem chi tiết"><i class="ti ti-eye" style="font-size:13px"></i></div>
+        <div class="action-btn edit-btn" onclick="openEditModal('${r.id}')" title="Chỉnh sửa"><i class="ti ti-edit" style="font-size:13px"></i></div>
+        <div class="action-btn" onclick="duplicateOrder('${r.id}')" title="Sao chép đơn"><i class="ti ti-copy" style="font-size:13px"></i></div>
+        <div class="action-btn danger" onclick="deleteOrder('${r.id}')" title="Xóa đơn hàng"><i class="ti ti-trash" style="font-size:13px"></i></div>
+      </td>
+    </tr>`).join('');
+
+  // pagination
+  document.getElementById('ordPI').textContent = `Hiển thị ${start+1}–${Math.min(end,total)} / ${total} đơn (tổng ${orders.length})`;
+  const pagEl = document.getElementById('pagBtns');
+  if(pagEl && pages>1) {
+    let html = `<div class="pb" onclick="changePage(${currentPage-1})"><i class="ti ti-chevron-left" style="font-size:11px"></i></div>`;
+    for(let i=1;i<=pages;i++) html += `<div class="pb ${i===currentPage?'act':''}" onclick="changePage(${i})">${i}</div>`;
+    html += `<div class="pb" onclick="changePage(${currentPage+1})"><i class="ti ti-chevron-right" style="font-size:11px"></i></div>`;
+    pagEl.innerHTML = html;
+  } else if(pagEl) pagEl.innerHTML='';
+
+  updateKPIs();
+}
+
+function changePage(p) {
+  const filtered = getFiltered();
+  const perPage = parseInt((document.getElementById('perPage')||{}).value||10);
+  const pages = Math.ceil(filtered.length/perPage);
+  currentPage = Math.max(1, Math.min(p, pages));
+  renderCurrentPage();
+}
+
+function filterOrd() { currentPage=1; renderCurrentPage(); }
+function sortO(c) { if(sortCol===c) sortDir*=-1; else{sortCol=c;sortDir=1;} renderCurrentPage(); }
+
+function updateKPIs() {
+  const t=orders.length, p=orders.filter(x=>x.ts==='Chờ duyệt').length, d=orders.filter(x=>x.ts==='Hoàn tất').length;
+  const totalVal = orders.reduce((s,x)=>s+Number(x.gt),0);
+  if(document.getElementById('kpiTotal')) document.getElementById('kpiTotal').textContent=t+' đơn';
+  if(document.getElementById('kpiPend')) document.getElementById('kpiPend').textContent=p+' đơn';
+  if(document.getElementById('kpiDone')) document.getElementById('kpiDone').textContent=d+' đơn';
+  if(document.getElementById('kpiVal')) document.getElementById('kpiVal').textContent=(totalVal/1e9).toFixed(2)+' tỷ';
+  if(document.getElementById('orderBadge')) document.getElementById('orderBadge').textContent=orders.filter(x=>x.ts==='Chờ duyệt'||x.ts==='Đang xử lý').length;
+  const rate = orders.length ? Math.round((d/orders.length)*100) : 0;
+  if(document.getElementById('kpi-rate')) document.getElementById('kpi-rate').textContent=rate+'%';
+}
+
+// ============================================================
+// VIEW ORDER
+// ============================================================
+function viewOrder(id) {
+  const r = orders.find(x=>x.id===id);
+  if(!r) return;
+  document.getElementById('viewTitle').textContent = 'Chi tiết: '+r.id;
+  document.getElementById('viewSub').textContent = r.kh+' · '+r.tt;
+  document.getElementById('viewContent').innerHTML = `
+    <div class="mrow">
+      <div class="mfield"><div class="mfl">Mã đơn hàng</div><div class="mfv" style="color:var(--ac);font-weight:700">${r.id}</div></div>
+      <div class="mfield"><div class="mfl">Khách hàng</div><div class="mfv">${r.kh}</div></div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><div class="mfl">Sản phẩm / Thiết bị</div><div class="mfv">${r.sp}</div></div>
+      <div class="mfield"><div class="mfl">Thị trường</div><div class="mfv">${r.tt}</div></div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><div class="mfl">Giá trị đơn</div><div class="mfv" style="font-size:16px;font-weight:700;color:var(--c2)">${fmtGt(r.gt)}</div></div>
+      <div class="mfield"><div class="mfl">Ngày giao hàng</div><div class="mfv">${r.nd}</div></div>
+    </div>
+    <div class="mrow">
+      <div class="mfield"><div class="mfl">Người phụ trách</div><div class="mfv">${r.ptrac||'—'}</div></div>
+      <div class="mfield"><div class="mfl">Thanh toán</div><div class="mfv">${r.tt2||'—'}</div></div>
+    </div>
+    <div class="mfield" style="margin-bottom:12px"><div class="mfl">Trạng thái</div><div class="mfv" style="margin-top:4px"><span class="badge ${getBadge(r.ts)}" style="font-size:12px;padding:4px 14px">${r.ts}</span></div></div>
+    ${r.note?`<div class="mfield" style="margin-bottom:12px"><div class="mfl">Ghi chú</div><div class="mfv" style="color:var(--t2)">${r.note}</div></div>`:''}
+    <div style="font-size:10px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">Tiến trình xử lý</div>
+    <div class="tl-steps">
+      <div class="tl-step"><div class="tl-dot done"></div><div class="tl-line"></div><div><div class="tl-txt">Đơn hàng đã tạo</div><div class="tl-sub">Hệ thống xác nhận</div></div></div>
+      <div class="tl-step"><div class="tl-dot done"></div><div class="tl-line"></div><div><div class="tl-txt">Kiểm tra sản phẩm & đóng gói</div><div class="tl-sub">QC xác nhận</div></div></div>
+      <div class="tl-step"><div class="tl-dot ${r.ts==='Hoàn tất'?'done':'cur'}"></div><div class="tl-line"></div><div><div class="tl-txt">Xuất kho & vận chuyển quốc tế</div><div class="tl-sub">${r.ts==='Hoàn tất'?'Đã giao thành công':'Đang xử lý'}</div></div></div>
+      <div class="tl-step"><div class="tl-dot ${r.ts==='Hoàn tất'?'done':''}"></div><div><div class="tl-txt">Xác nhận nhận hàng từ đối tác</div><div class="tl-sub">${r.ts==='Hoàn tất'?'Hoàn tất':'Chờ xác nhận'}</div></div></div>
+    </div>`;
+  document.getElementById('viewEditBtn').onclick = () => { document.getElementById('viewModal').classList.remove('open'); openEditModal(id); };
+  document.getElementById('viewReportBtn').onclick = () => showToast('Mở Claude.ai để tạo báo cáo 3 ngôn ngữ cho đơn '+id,'info');
+  document.getElementById('viewModal').classList.add('open');
+}
+
+// ============================================================
+// ADD / EDIT ORDER
+// ============================================================
+function openAddModal() {
+  editingId = null;
+  document.getElementById('editModalTitle').textContent = 'Thêm đơn hàng mới';
+  document.getElementById('editModalSub').textContent = 'Điền thông tin đơn xuất khẩu';
+  document.getElementById('editSaveBtn').innerHTML = '<i class="ti ti-device-floppy"></i> Lưu đơn hàng';
+  ['e-id','e-kh','e-sp','e-gt','e-note','e-ptrac'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('e-id').value = nextId();
+  document.getElementById('e-nd').value = new Date().toISOString().split('T')[0];
+  document.getElementById('e-ts').value = 'Chờ duyệt';
+  document.getElementById('e-tt').value = 'Hàn Quốc';
+  document.getElementById('editModal').classList.add('open');
+}
+
+function openEditModal(id) {
+  const r = orders.find(x=>x.id===id);
+  if(!r) return;
+  editingId = id;
+  document.getElementById('editModalTitle').textContent = 'Chỉnh sửa đơn hàng';
+  document.getElementById('editModalSub').textContent = id + ' · ' + r.kh;
+  document.getElementById('editSaveBtn').innerHTML = '<i class="ti ti-device-floppy"></i> Cập nhật đơn hàng';
+  document.getElementById('e-id').value = r.id;
+  document.getElementById('e-kh').value = r.kh;
+  document.getElementById('e-sp').value = r.sp;
+  document.getElementById('e-tt').value = r.tt;
+  document.getElementById('e-gt').value = r.gt;
+  document.getElementById('e-ts').value = r.ts;
+  document.getElementById('e-note').value = r.note||'';
+  document.getElementById('e-ptrac').value = r.ptrac||'';
+  document.getElementById('e-tt2').value = r.tt2||'T/T';
+  // date
+  if(r.nd && r.nd.includes('/')) {
+    const parts = r.nd.split('/');
+    document.getElementById('e-nd').value = `${parts[2]}-${parts[1]}-${parts[0]}`;
+  }
+  document.getElementById('editModal').classList.add('open');
+}
+
+function closeEditModal() { document.getElementById('editModal').classList.remove('open'); editingId=null; }
+
+function saveOrder() {
+  const kh = document.getElementById('e-kh').value.trim();
+  const sp = document.getElementById('e-sp').value.trim();
+  if(!kh || !sp) { showToast('Vui lòng điền Khách hàng và Sản phẩm!','error'); return; }
+  const ndRaw = document.getElementById('e-nd').value;
+  const nd = ndRaw ? ndRaw.split('-').reverse().join('/') : '—';
+  const obj = {
+    id: document.getElementById('e-id').value || nextId(),
+    kh, sp,
+    tt: document.getElementById('e-tt').value,
+    gt: parseInt(document.getElementById('e-gt').value)||0,
+    nd,
+    ts: document.getElementById('e-ts').value,
+    ptrac: document.getElementById('e-ptrac').value,
+    tt2: document.getElementById('e-tt2').value,
+    note: document.getElementById('e-note').value
+  };
+  if(editingId) {
+    const idx = orders.findIndex(x=>x.id===editingId);
+    if(idx>=0) { orders[idx]=obj; showToast('Đã cập nhật đơn hàng '+obj.id,'success'); }
+  } else {
+    if(orders.find(x=>x.id===obj.id)) { showToast('Mã đơn đã tồn tại! Vui lòng dùng mã khác.','error'); return; }
+    orders.unshift(obj);
+    showToast('Đã thêm đơn hàng '+obj.id,'success');
+  }
+  saveToStorage();
+  closeEditModal();
+  renderCurrentPage();
+}
+
+// ============================================================
+// DELETE
+// ============================================================
+function deleteOrder(id) {
+  const r = orders.find(x=>x.id===id);
+  if(!r) return;
+  showConfirm('Xóa đơn hàng', `Xóa đơn ${id} (${r.kh} — ${r.sp})? Không thể hoàn tác.`, () => {
+    orders = orders.filter(x=>x.id!==id);
+    selectedIds.delete(id);
+    saveToStorage();
+    renderCurrentPage();
+    showToast('Đã xóa đơn hàng '+id,'warning');
+  });
+}
+
+// ============================================================
+// DUPLICATE
+// ============================================================
+function duplicateOrder(id) {
+  const r = orders.find(x=>x.id===id);
+  if(!r) return;
+  const newObj = {...r, id:nextId(), ts:'Chờ duyệt', nd: new Date().toLocaleDateString('vi-VN')};
+  orders.unshift(newObj);
+  saveToStorage();
+  renderCurrentPage();
+  showToast('Đã sao chép thành đơn '+newObj.id,'success');
+}
+
+// ============================================================
+// QUICK STATUS CHANGE
+// ============================================================
+function quickChangeStatus(id, newStatus) {
+  const r = orders.find(x=>x.id===id);
+  if(!r) return;
+  const old = r.ts;
+  r.ts = newStatus;
+  saveToStorage();
+  renderCurrentPage();
+  showToast(`Đơn ${id}: ${old} → ${newStatus}`,'success');
+}
+
+// ============================================================
+// BULK ACTIONS
+// ============================================================
+function toggleSelect(id, checked) {
+  if(checked) selectedIds.add(id); else selectedIds.delete(id);
+  updateBulkBar();
+  renderCurrentPage();
+}
+function toggleSelectAll(cb) {
+  const filtered = getFiltered();
+  if(cb.checked) filtered.forEach(r=>selectedIds.add(r.id));
+  else selectedIds.clear();
+  updateBulkBar();
+  renderCurrentPage();
+}
+function updateBulkBar() {
+  const bar = document.getElementById('bulkBar');
+  const count = selectedIds.size;
+  if(count>0) { bar.classList.remove('hidden'); document.getElementById('bulkCount').textContent=count+' đơn được chọn'; }
+  else bar.classList.add('hidden');
+}
+function clearSelect() { selectedIds.clear(); updateBulkBar(); renderCurrentPage(); }
+function bulkDelete() {
+  if(selectedIds.size===0) return;
+  showConfirm('Xóa nhiều đơn hàng', `Xóa ${selectedIds.size} đơn được chọn? Không thể hoàn tác.`, () => {
+    orders = orders.filter(x=>!selectedIds.has(x.id));
+    const count = selectedIds.size;
+    selectedIds.clear();
+    saveToStorage();
+    updateBulkBar();
+    renderCurrentPage();
+    showToast('Đã xóa '+count+' đơn hàng','warning');
+  });
+}
+function bulkChangeStatus(status) {
+  if(selectedIds.size===0) return;
+  orders.forEach(r=>{ if(selectedIds.has(r.id)) r.ts=status; });
+  const count = selectedIds.size;
+  selectedIds.clear();
+  saveToStorage();
+  updateBulkBar();
+  renderCurrentPage();
+  showToast('Đã cập nhật '+count+' đơn → '+status,'success');
+}
+
+// ============================================================
+// EXPORT
+// ============================================================
+function toggleExportMenu() {
+  document.getElementById('exportMenu').classList.toggle('show');
+}
+document.addEventListener('click', e => {
+  if(!e.target.closest('.export-wrap')) document.getElementById('exportMenu')?.classList.remove('show');
+});
+
+function exportCSV() {
+  const filtered = getFiltered();
+  const headers = ['Mã đơn','Khách hàng','Sản phẩm','Thị trường','Giá trị (VNĐ)','Ngày giao','Trạng thái','Người phụ trách','Thanh toán','Ghi chú'];
+  const rows = filtered.map(r=>[r.id,r.kh,r.sp,r.tt,r.gt,r.nd,r.ts,r.ptrac||'',r.tt2||'',r.note||''].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','));
+  const bom = '\uFEFF'; // UTF-8 BOM for Excel Vietnamese
+  const csv = bom + [headers.join(','),...rows].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  a.download = 'DonHang_VietMach_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+  showToast('Đã xuất '+filtered.length+' đơn ra file CSV','success');
+  document.getElementById('exportMenu').classList.remove('show');
+}
+
+function exportJSON() {
+  const filtered = getFiltered();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(filtered,null,2)],{type:'application/json'}));
+  a.download = 'DonHang_VietMach_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  showToast('Đã xuất '+filtered.length+' đơn ra file JSON','success');
+  document.getElementById('exportMenu').classList.remove('show');
+}
+
+function printTable() {
+  window.print();
+  document.getElementById('exportMenu').classList.remove('show');
+}
+
+function exportDebtCSV() {
+  const bom='\uFEFF';
+  const csv=bom+'Khách hàng,Số đơn,Tổng nợ,Đã TT,Còn lại,Hạn TT,Trạng thái\r\n'+
+    'Foxconn Technology,XK-2026-031,530000000,0,530000000,04/05/2026,Quá hạn\r\n'+
+    'Samsung Heavy,XK-2026-037,185000000,100000000,85000000,10/05/2026,Sắp đến hạn\r\n'+
+    'Hyundai Machinery,XK-2026-038,420000000,210000000,210000000,15/05/2026,Đúng tiến độ\r\n'+
+    'LG Electronics,XK-2026-033,890000000,445000000,445000000,25/05/2026,Đúng tiến độ\r\n'+
+    'TSMC Equipment,XK-2026-035,310000000,310000000,0,08/05/2026,Hoàn tất';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));
+  a.download='CongNo_VietMach_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+  showToast('Đã xuất báo cáo công nợ CSV','success');
+}
+
+function clearData() {
+  showConfirm('Xóa toàn bộ dữ liệu','Xóa hết dữ liệu và khôi phục mặc định? Không thể hoàn tác.',()=>{
+    orders = JSON.parse(JSON.stringify(DEFAULT_ORDERS));
+    saveToStorage();
+    renderCurrentPage();
+    showToast('Đã khôi phục dữ liệu mặc định','info');
+  },'ti-refresh','Khôi phục mặc định','btn-warn');
+}
+
+// ============================================================
+// CHARTS
+// ============================================================
+let revChart;
+function buildRev(type) {
+  if(revChart) revChart.destroy();
+  revChart = new Chart(document.getElementById('revC'),{type,data:{labels:['T1','T2','T3','T4','T5'],datasets:[
+    {label:'Nội địa',data:[2.8,3.1,2.4,3.6,3.2],backgroundColor:'rgba(59,130,246,.65)',borderColor:'#3b82f6',borderWidth:2,borderRadius:type==='bar'?4:0,tension:.4},
+    {label:'Xuất khẩu',data:[1.2,1.5,1.8,2.1,1.6],backgroundColor:'rgba(16,185,129,.65)',borderColor:'#10b981',borderWidth:2,borderRadius:type==='bar'?4:0,tension:.4,borderDash:type==='line'?[4,3]:[]}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'tỷ',color:'#9ca3af',font:{size:10}},grid:{color:'rgba(156,163,175,.1)'}},x:{ticks:{color:'#9ca3af',font:{size:10}},grid:{display:false}}}}});
+}
+buildRev('bar');
+function swRev(t,el){document.querySelectorAll('.tgb').forEach(b=>b.classList.remove('act'));el.classList.add('act');buildRev(t);}
+
+new Chart(document.getElementById('donutC'),{type:'doughnut',data:{labels:['Đang xử lý','Hoàn tất','Chờ duyệt','Đã hủy'],datasets:[{data:[42,35,15,8],backgroundColor:['#3b82f6','#10b981','#f59e0b','#ef4444'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'70%'}});
+
+new Chart(document.getElementById('mktC'),{type:'bar',data:{labels:['🇰🇷 Hàn Quốc','🇯🇵 Nhật Bản','🇹🇼 Đài Loan','🇩🇪 Đức'],datasets:[{data:[2.17,1.25,0.85,0.55],backgroundColor:['rgba(59,130,246,.75)','rgba(16,185,129,.75)','rgba(245,158,11,.75)','rgba(139,92,246,.75)'],borderRadius:5}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'tỷ',color:'#9ca3af',font:{size:10}},grid:{color:'rgba(156,163,175,.1)'}},y:{ticks:{color:'#9ca3af',font:{size:10}},grid:{display:false}}}}});
+
+// Sparklines
+function buildSparkline(id,data,color){
+  const c=document.getElementById(id);if(!c)return;
+  const mx=Math.max(...data);
+  c.innerHTML=data.map(v=>`<div class="sp-bar" style="height:${Math.round((v/mx)*100)}%;background:${color}"></div>`).join('');
+}
+buildSparkline('spk1',[2.1,3.8,2.9,4.1,3.5,4.82],'#3b82f6');
+buildSparkline('spk2',[28,31,25,35,33,38],'#10b981');
+buildSparkline('spk3',[10,14,11,16,12,14],'#f59e0b');
+buildSparkline('spk4',[82,85,84,86,85,87],'#8b5cf6');
+
+// Activity feed
+const acts=[
+  {ic:'ti-shopping-cart',col:'rgba(59,130,246,.1)',icol:'#3b82f6',txt:'Đơn <strong>XK-2026-039</strong> từ Hyundai vừa tạo',time:'5 phút trước'},
+  {ic:'ti-circle-check',col:'rgba(16,185,129,.1)',icol:'#10b981',txt:'Đơn <strong>XK-2026-037</strong> đã giao thành công',time:'32 phút trước'},
+  {ic:'ti-tool',col:'rgba(245,158,11,.1)',icol:'#f59e0b',txt:'Robot hàn RH-6 cần kiểm tra định kỳ',time:'2 giờ trước'},
+  {ic:'ti-user-plus',col:'rgba(139,92,246,.1)',icol:'#8b5cf6',txt:'Khách hàng mới: <strong>Siemens AG (Đức)</strong>',time:'Hôm qua'},
+  {ic:'ti-alert-triangle',col:'rgba(239,68,68,.1)',icol:'#ef4444',txt:'Tồn kho Robot RH-6 chỉ còn 2 đơn vị',time:'Hôm qua'},
+];
+document.getElementById('actFeed').innerHTML=acts.map(a=>`<div class="af-item"><div class="af-ic" style="background:${a.col}"><i class="ti ${a.ic}" style="color:${a.icol}"></i></div><div class="af-main"><div class="af-txt">${a.txt}</div><div class="af-time">${a.time}</div></div></div>`).join('');
+
+// Calendar
+const calDays=['CN','T2','T3','T4','T5','T6','T7'];
+const evs={3:'#3b82f6',7:'#10b981',8:'#ef4444',10:'#f59e0b',12:'#3b82f6',15:'#8b5cf6',20:'#10b981',25:'#f59e0b',28:'#3b82f6'};
+function buildCal(){
+  const g=document.getElementById('calGrid');if(!g)return;
+  g.innerHTML=calDays.map(d=>`<div class="cal-head">${d}</div>`).join('');
+  const first=new Date(2026,4,1).getDay();
+  for(let i=0;i<first;i++)g.innerHTML+=`<div class="cal-day other"></div>`;
+  for(let d2=1;d2<=31;d2++){
+    const ev=evs[d2];const isToday=d2===7;
+    g.innerHTML+=`<div class="cal-day${isToday?' today':''}${ev?' has-ev':''}" title="${ev?'Có lịch bảo trì':''}"><span>${d2}</span>${ev?`<span class="ev-dot" style="background:${ev}"></span>`:''}</div>`;
+  }
+}
+buildCal();
+
+// ============================================================
+// UI
+// ============================================================
+let dark=false;
+function toggleDark(){dark=!dark;document.body.classList.toggle('dark',dark);document.getElementById('dkIco').className=dark?'ti ti-sun':'ti ti-moon-stars';}
+
+let col=false;
+function toggleSB(){
+  col=!col;
+  document.getElementById('SB').classList.toggle('col',col);
+  document.querySelectorAll('.hc').forEach(el=>el.style.display=col?'none':'');
+  document.getElementById('sbIc').className=col?'ti ti-layout-sidebar-right-collapse':'ti ti-layout-sidebar-left-collapse';
+}
+
+function gp(pid,el,name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('show'));
+  document.getElementById(pid).classList.add('show');
+  if(el){document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));el.classList.add('act');}
+  document.getElementById('ptitle').innerHTML=name+' <small>'+document.getElementById('pdate').textContent+'</small>';
+  setTimeout(()=>{
+    if(pid==='pg-analytics'&&!window._analyticsBuilt){
+      window._analyticsBuilt=true;
+      new Chart(document.getElementById('mktStack'),{type:'bar',data:{labels:['T1','T2','T3','T4','T5'],datasets:[
+        {label:'Hàn Quốc',data:[1.2,1.4,1.1,1.8,1.6],backgroundColor:'rgba(59,130,246,.8)',borderRadius:3},
+        {label:'Nhật Bản',data:[0.6,0.8,0.9,1.0,0.9],backgroundColor:'rgba(16,185,129,.8)',borderRadius:3},
+        {label:'Đài Loan',data:[0.4,0.5,0.6,0.7,0.5],backgroundColor:'rgba(245,158,11,.8)',borderRadius:3},
+        {label:'Đức',data:[0,0,0.2,0.3,0.3],backgroundColor:'rgba(139,92,246,.8)',borderRadius:3}
+      ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,ticks:{color:'#9ca3af',font:{size:10}},grid:{display:false}},y:{stacked:true,beginAtZero:true,ticks:{callback:v=>v+'tỷ',color:'#9ca3af',font:{size:10}},grid:{color:'rgba(156,163,175,.1)'}}}}});
+      new Chart(document.getElementById('mktPie'),{type:'doughnut',data:{labels:['Hàn Quốc','Nhật Bản','Đài Loan','Đức'],datasets:[{data:[45,28,18,9],backgroundColor:['#3b82f6','#10b981','#f59e0b','#8b5cf6'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}});
+    }
+    if(pid==='pg-inventory'&&!window._invBuilt){
+      window._invBuilt=true;
+      new Chart(document.getElementById('invC'),{type:'bar',data:{labels:['T1','T2','T3','T4','T5'],datasets:[
+        {label:'Xuất kho',data:[38,42,35,48,54],backgroundColor:'rgba(59,130,246,.7)',borderRadius:4},
+        {label:'Nhập kho',data:[50,30,45,40,35],backgroundColor:'rgba(16,185,129,.7)',borderRadius:4}
+      ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{color:'#9ca3af',font:{size:10}},grid:{color:'rgba(156,163,175,.1)'}},x:{ticks:{color:'#9ca3af',font:{size:10}},grid:{display:false}}}}});
+    }
+  },100);
+}
+
+// Init
+const d=new Date();
+document.getElementById('pdate').textContent=d.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+renderCurrentPage();
+</script>
+</body>
+</html>
